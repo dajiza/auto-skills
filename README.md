@@ -93,7 +93,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
 | [auto-fix-review](auto-fix-review/SKILL.md) | 核实审查意见，按授权修复 |
 | [auto-review-fix-loop](auto-review-fix-loop/SKILL.md) | 独立审查、修复与复审 |
 | [auto-linear-issues](auto-linear-issues/SKILL.md) | 按交付证据维护 Linear 任务 |
-| [auto-memory-to-skill](auto-memory-to-skill/SKILL.md) | 从两端的本机记忆提炼项目或通用技能 |
+| [auto-memory-to-skill](auto-memory-to-skill/SKILL.md) | 整理当前项目的双端记忆、当前会话和历史聊天，更新并共享项目技能 |
 | [auto-share-skill-to-codex](auto-share-skill-to-codex/SKILL.md) | 管理共享入口，检查软链与冲突 |
 | [mcp-config](mcp-config/SKILL.md) | 指导管理两端的 MCP 配置 |
 
@@ -102,3 +102,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
 ## 本地测试
 
 在仓库根运行 `python3 -B -m unittest discover -s tests -b`，Windows 可用 `py -3 -B -m unittest discover -s tests -b`。测试使用临时用户目录。
+
+## 记忆整理的默认范围
+
+直接调用 `$auto-memory-to-skill` 或 `/auto-memory-to-skill`，默认整理当前项目可用的 Claude Memory、Codex Memory、当前会话及两端非归档历史。按需更新或新建项目技能并共享，无需再次确认范围。全局技能需明确指定，不自动提交或推送。
+
+首次回顾最近 90 天，以后从各平台上次成功处理的截止时间往前 7 天继续。每台机器、每个项目、每个平台独立记录时间，保存在用户主目录的 `.auto-skills-state/history/` 中。历史读取取决于客户端权限与能力。未完整处理的平台不推进进度。
+
+追加“只预览”可先看结果且不写入，追加“不读历史”可跳过旧聊天，追加“全量回顾历史”可取消默认时间下限。
