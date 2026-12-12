@@ -1,0 +1,9 @@
+auto-commit
+auto-doc
+auto-fix-review
+auto-linear-issues
+auto-memory-to-skill
+auto-review
+auto-review-fix-loop
+auto-share-skill-to-codex
+mcp-config
