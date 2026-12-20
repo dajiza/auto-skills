@@ -97,7 +97,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
 | [auto-share-skill-to-codex](auto-share-skill-to-codex/SKILL.md) | 管理共享入口，检查软链与冲突 |
 | [mcp-config](mcp-config/SKILL.md) | 指导管理两端的 MCP 配置 |
 | [interface-design](interface-design/SKILL.md) | 设计工作台、管理后台和数据界面，复用项目的设计约定。[上游版本](https://github.com/Dammyjay93/interface-design/tree/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design) |
-| [ui-ux-pro-max](ui-ux-pro-max/SKILL.md) | 用 Python 3 在本地检索布局、配色、图表与交互建议。[上游版本](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/221ca2ca90b6df76718e14ba60e00266eefb4fd1/.claude/skills/ui-ux-pro-max) |
+| [ui-ux-pro-max](ui-ux-pro-max/SKILL.md) | 用 Python 3 在本地检索布局、配色、图表与交互建议。[上游版本](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/8509e35047841af7ea840330e6b583047bdbb724/.claude/skills/ui-ux-pro-max) |
 | [web-design-guidelines](web-design-guidelines/SKILL.md) | 按随附的 Vercel 指南审查网页交互和可访问性。[上游版本](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines) |
 
 仅部分技能需要客户端能力或额外工具，例如 Linear 连接、子代理或 Ruby。安装不授予服务访问权限，也不打开 Memory。[Codex 模板](templates/AGENTS.md) 和 [Claude 模板](templates/CLAUDE.md) 供手动参考，不自动写入用户配置。禁止将凭证、真实 MCP 配置、历史会话、记忆原文和备份放入本仓库。
