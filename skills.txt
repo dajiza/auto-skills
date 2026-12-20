@@ -7,3 +7,6 @@ auto-review
 auto-review-fix-loop
 auto-share-skill-to-codex
 mcp-config
+interface-design
+ui-ux-pro-max
+web-design-guidelines
