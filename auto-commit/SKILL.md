@@ -9,7 +9,7 @@ description: 用户明确要求执行本地 Git 提交时，按授权范围分�
 
 ## 规则
 
-1. 运行 `git status` 和 `git diff`（含 staged 和 unstaged）查看所有变更
+1. 运行 `git status` 和 `git diff`（含 staged 和 unstaged）查看所有变更。`git diff` 不显示未跟踪文件，用 `git status --short --untracked-files=all` 展开未跟踪目录并逐个核对内容
 2. 查看最近的 `git log --oneline -10` 了解 commit message 风格
 3. 根据变更的逻辑关联进行分组，每组生成一个 commit：
    - 同一功能/模块的变更归为一组
@@ -35,7 +35,7 @@ description: 用户明确要求执行本地 Git 提交时，按授权范围分�
      - file3.ts
    ```
 
-3. 逐组按范围暂存并核对实际将提交的差异，确认无无关内容后逐组提交。仅提交已暂存内容时不得重新暂存整份文件。
+3. 按明确的文件范围逐组暂存，不用 `git add .` 或 `git add -A`。暂存前检查不纳入提交的内容：密钥和凭证、个人配置、`.DS_Store` 等系统文件、大文件、构建产物和临时文件。暂存后用 `git diff --cached --stat` 和实际差异再核对一次，确认无无关内容后逐组提交。仅提交已暂存内容时不得重新暂存整份文件。
 4. 完成后展示最终 `git status` 和 `git log --oneline`
 5. 输出末尾检查 env 变更，见下节
 
