@@ -102,6 +102,33 @@ if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
 
 仅部分技能需要客户端能力或额外工具，例如 Linear 连接、子代理或 Ruby。安装不授予服务访问权限，也不打开 Memory。[Codex 模板](templates/AGENTS.md) 和 [Claude 模板](templates/CLAUDE.md) 供手动参考，不自动写入用户配置。禁止将凭证、真实 MCP 配置、历史会话、记忆原文和备份放入本仓库。
 
+### 第三方技能
+
+interface-design、ui-ux-pro-max 和 web-design-guidelines 取自各自的上游仓库，清单中的链接固定到引入时的提交。技能目录与该提交逐文件一致，不直接修改上游文件；本仓库的说明写在这里，需要的行为调整另建技能。许可证沿用上游，引入时随技能复制的 `LICENSE` 在更新后继续保留。
+
+更新时先取上游版本并查看差异，确认后再替换。在仓库根执行，地址、提交和路径取自清单链接。
+
+```bash
+work=$(mktemp -d) &&
+git init -q "$work" &&
+git -C "$work" fetch -q --depth 1 --filter=blob:none --no-tags "https://github.com/<所有者/仓库>.git" "<提交>" &&
+git -C "$work" checkout -q FETCH_HEAD -- "<上游技能路径>" &&
+diff -rq "<技能目录>" "$work/<上游技能路径>"
+```
+
+确认差异后用上游文件覆盖本仓库的技能目录，保留 `LICENSE`，更新清单里的版本链接，再运行安装检查和本地测试。需要逐文件核对时，比较 `git ls-files -s` 与 `git ls-tree -r <提交>` 里的文件哈希。
+
+ui-ux-pro-max 的 `scripts/tests/` 随上游保留，用 `python3 -B -m unittest discover -s ui-ux-pro-max/scripts/tests` 运行。其中 test_catalog_refresh、test_catalog_summary_line_endings、test_design_system_tokens、test_relevance_evaluator 和 test_skill_script_paths 依赖完整的上游仓库，在本仓库会加载失败，其余模块可正常运行。
+
+### 界面类技能的选择
+
+三个界面类技能的 description 有重叠，按下面的口径选择，上游文件保持原样。
+
+- interface-design：设计或实现后台、工作台、数据界面等产品界面。
+- ui-ux-pro-max：按产品类型检索配色、字体、图表、交互和技术栈建议。
+- web-design-guidelines：按 Vercel Web Interface Guidelines 检查已有前端代码。
+- 通用代码审查仍用 auto-review。
+
 ## 本地测试
 
 在仓库根运行 `python3 -B -m unittest discover -s tests -b`，Windows 可用 `py -3 -B -m unittest discover -s tests -b`。测试使用临时用户目录。
